@@ -21,11 +21,14 @@ func Push(p *Pilha, ped Pedido) {
 	p = aux
 }
 
-func Pop(p *Pilha) {
+func Pop(p *Pilha) Pedido {
+	var ped Pedido
 	if p == nil {
-		return
+		return ped
 	}
 	aux := p
+	ped = aux.pedido
 	aux = aux.prox
 	p = aux
+	return ped
 }

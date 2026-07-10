@@ -36,3 +36,15 @@ func Enfileirar(f *Fila, p Pedido) {
 	novo = &Fila{pedido: p, prox: nil}
 	aux.prox = novo
 }
+
+func Desenfileirar(f *Fila) Pedido {
+	var p Pedido
+	if f == nil {
+		return p
+	}
+	aux := f
+	p = aux.pedido
+	aux = aux.prox
+	f = aux
+	return p
+}

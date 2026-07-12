@@ -7,44 +7,41 @@ type Fila struct {
 	prox   *Fila
 }
 
-func CriarFila() Fila {
-	var node Fila
+func CriarFila() *Fila {
+	node := &Fila{prox: nil}
 	return node
 }
 
-func Enfileirar(f *Fila, p Pedido) {
-	if f == nil {
-		f = &Fila{pedido: p, prox: nil}
+func Enfileirar(f *Fila, ped Pedido) {
+	if f.prox == nil {
+		f.prox = &Fila{pedido: ped, prox: nil}
+		return
 	}
 	aux := f
 	var novo *Fila
 
-	if p.id == 1 {
-		for aux.prox != nil {
-			if aux.pedido.id == 1 {
-				aux = aux.prox
-				continue
-			}
-			break
+	if ped.prioridade == 1 {
+		for aux.prox != nil && aux.prox.pedido.prioridade == 1 {
+			aux = aux.prox
 		}
-		novo = &Fila{pedido: p, prox: aux}
+		novo = &Fila{pedido: ped, prox: aux.prox}
+	} else {
+		for aux.prox != nil {
+			aux = aux.prox
+		}
+		novo = &Fila{pedido: ped, prox: nil}
 	}
-
-	for aux.prox != nil {
-		aux = aux.prox
-	}
-	novo = &Fila{pedido: p, prox: nil}
 	aux.prox = novo
 }
 
 func Desenfileirar(f *Fila) Pedido {
-	var p Pedido
+	var ped Pedido
 	if f == nil {
-		return p
+		return ped
 	}
-	aux := f
-	p = aux.pedido
+	aux := f.prox
+	ped = aux.pedido
 	aux = aux.prox
-	f = aux
-	return p
+	f.prox = aux
+	return ped
 }

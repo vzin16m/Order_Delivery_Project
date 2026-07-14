@@ -1,4 +1,4 @@
-*PROJETO: REGISTRO E ENTREGA DE PEDIDOS*
+**PROJETO: REGISTRO E ENTREGA DE PEDIDOS**
 
 O seguinte projeto tem como objetivo testar e colocar em pratica
 meus conhecimentos de Lista encadeada, Filas, Filas com Prioridade,

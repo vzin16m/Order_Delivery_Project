@@ -7,28 +7,24 @@ type Pilha struct {
 	prox   *Pilha
 }
 
-func CriaPilha() Pilha {
-	var node Pilha
+func CriaPilha() *Pilha {
+	node := &Pilha{prox: nil}
 	return node
 }
 
 func Push(p *Pilha, ped Pedido) {
-	if p == nil {
-		p = &Pilha{pedido: ped, prox: nil}
-		return
-	}
-	aux := &Pilha{pedido: ped, prox: p}
-	p = aux
+	aux := &Pilha{pedido: ped, prox: p.prox}
+	p.prox = aux
 }
 
 func Pop(p *Pilha) Pedido {
 	var ped Pedido
-	if p == nil {
+	if p.prox == nil {
 		return ped
 	}
-	aux := p
+	aux := p.prox
 	ped = aux.pedido
 	aux = aux.prox
-	p = aux
+	p.prox = aux
 	return ped
 }

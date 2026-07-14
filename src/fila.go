@@ -36,7 +36,7 @@ func Enfileirar(f *Fila, ped Pedido) {
 
 func Desenfileirar(f *Fila) Pedido {
 	var ped Pedido
-	if f == nil {
+	if f.prox == nil {
 		return ped
 	}
 	aux := f.prox

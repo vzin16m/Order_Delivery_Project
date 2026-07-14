@@ -1,6 +1,8 @@
 package src
 
-import ()
+import (
+	"fmt"
+)
 
 type Pedido struct {
 	id         int
@@ -13,16 +15,17 @@ type Lista struct {
 	prox   *Lista
 }
 
-func CriaLista() Lista {
-	var node Lista
+func CriaPedido(i int, p int, d string) Pedido {
+	ped := Pedido{id: i, prioridade: p, destino: d}
+	return ped
+}
+
+func CriaLista() *Lista {
+	node := &Lista{prox: nil}
 	return node
 }
 
 func InsereEntrega(l *Lista, ped Pedido) {
-	if l == nil {
-		l = &Lista{pedido: ped, prox: nil}
-	}
-
 	aux := l
 	for aux.prox != nil {
 		aux = aux.prox
@@ -31,23 +34,33 @@ func InsereEntrega(l *Lista, ped Pedido) {
 }
 
 func CarregaCaminhao(f *Fila, p *Pilha) {
-	if f == nil {
+	if f.prox == nil {
 		return
 	}
-	ped := Desenfileirar(f, ped)
+	ped := Desenfileirar(f)
 	Push(p, ped)
-	return CarregaCaminhao(f, p)
+	CarregaCaminhao(f, p)
 }
 
 func RegistroHistorico(p *Pilha, l *Lista) {
-	if p == nil {
+	if p.prox == nil {
 		return
 	}
 	ped := Pop(p)
-
-	return RegistroHistorico(p, l)
+	InsereEntrega(l, ped)
+	RegistroHistorico(p, l)
 }
 
 func ImprimirRelatorio(l *Lista) {
-	return ImprimirRelatorio(l)
+	if l.prox == nil {
+		return
+	}
+	ImprimirRelatorio(l.prox)
+	aux := l.prox
+	if aux == nil {
+		return
+	}
+	fmt.Printf("ID:%d\n", aux.pedido.id)
+	fmt.Printf("Prioridade:%d\n", aux.pedido.prioridade)
+	fmt.Printf("Destino:%s\n", aux.pedido.destino)
 }
